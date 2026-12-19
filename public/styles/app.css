@@ -1,0 +1,694 @@
+/*
+ * Pulse402 page CSS — the app shell over the taste-skill system.
+ * Tokens, buttons, fields, links, cards, the hero and section box: assets/system.css (unmodified).
+ * The brand block below was printed by start.mjs brand (client's own colours, type, sharp radius)
+ * and is kept as printed. Only the app's own layout lives here, on the kit's spacing scale.
+ * Page model (layout-v4): main > sections, each with exactly one .wrap; hero first.
+ */
+
+/* ---------------------------------------------------------------- brand tokens (printed) */
+:root {
+  --p-bg: #0b0e14; --p-surface: #12161f; --p-ink: #e6e9ef; --p-muted: #8b93a7;
+  --p-accent: #1d4ed8; --p-accent-ink: #ffffff; --p-action: #1d4ed8; --p-action-ink: #ffffff;
+  --p-inv-bg: #e6e9ef; --p-inv-surface: #d4d7dd; --p-inv-ink: #0b0e14; --p-inv-muted: #54575e;
+  --p-inv-accent: #1d4ed8; --p-inv-accent-ink: #ffffff; --p-inv-action: #1d4ed8; --p-inv-action-ink: #ffffff;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.9;
+  /* one button height across the app (the wallet pill's sm buttons included) */
+  --btn-h-sm: 44px;
+}
+
+/* ---------------------------------------------------------------- hero (app header) */
+.app-hero .hero-text {
+  display: flex; flex-direction: column; justify-content: center;
+  gap: var(--s-5); padding-block: var(--s-4);
+}
+.app-hero__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s-4); flex-wrap: wrap;
+}
+.app-hero__id { display: flex; align-items: center; gap: var(--s-3); min-width: 0; flex-wrap: wrap; }
+.app-hero h1 {
+  font-family: var(--font-display); font-weight: var(--display-weight);
+  font-size: clamp(30px, 3.2vw, 46px); letter-spacing: var(--display-tracking);
+  line-height: 1.06; margin: 0; text-wrap: balance;
+}
+.app-hero__lead {
+  font-size: var(--t-lead); line-height: 1.6; color: var(--muted);
+  max-width: 62ch; margin: 0;
+}
+.app-hero__lead :is(strong, em) { color: var(--ink); font-weight: 500; font-style: normal; }
+.pill--live::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: #4ade80; flex: none;
+}
+.hero-strip { border-top: 1px solid var(--line); padding-top: var(--s-4); }
+.hero-facts > div { display: flex; flex-direction: column; gap: 2px; }
+.hero-facts b {
+  font-family: var(--font-display); font-weight: var(--display-weight);
+  font-size: 22px; letter-spacing: var(--display-tracking); color: var(--ink);
+}
+.hero-facts span { font-size: var(--t-small); color: var(--muted); }
+
+/* ---------------------------------------------------------------- wallet pill (hero right) */
+.wallet-pill {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  background: color-mix(in oklab, var(--ink) 6%, var(--bg));
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px; font-size: var(--t-small); color: var(--ink);
+  max-width: 100%; flex-wrap: wrap;
+}
+.wallet-dot { font-size: 10px; line-height: 1; }
+.wallet-dot--on { color: #4ade80; }
+.wallet-dot--off { color: #f59e0b; }
+.wallet-addr { color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
+.wallet-addr:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wallet-balance { color: var(--ink); font-family: var(--font-mono); font-size: 12px; }
+.wallet-msg { color: var(--muted); font-size: 11px; }
+.wallet-note { color: var(--muted); font-size: 10px; }
+.wallet-clear { padding-inline: 10px; }
+
+/* ---------------------------------------------------------------- workbench section
+   The 12-column layout is the kit's (.grid + .span-5/.span-6 start-7 — the kit's split
+   pair); this only stacks the control cards and keeps the columns top-aligned. */
+.workbench { align-items: start; }
+.controls { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.xray { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.xray__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3);
+}
+.xray__head h2 {
+  font-family: var(--font-text); font-size: var(--t-card); font-weight: 500;
+  letter-spacing: -0.01em; margin: 0;
+}
+.xray__status { font-size: var(--t-label); color: var(--muted); }
+
+/* the one effect: gradient-mesh behind the X-Ray (the page's [data-visual] frame) */
+.xray-frame {
+  position: relative; isolation: isolate; overflow: clip;
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--s-4);
+}
+.xray-frame [data-fx] { position: absolute; inset: 0; z-index: 0; }
+.xray-frame__body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--s-3); }
+
+/* ---------------------------------------------------------------- card contents */
+.label { display: block; font-size: var(--t-small); font-weight: 500; color: var(--muted); margin-bottom: var(--s-2); }
+.input {
+  background: color-mix(in oklab, var(--ink) 5%, var(--bg));
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: 8px 10px; font-size: 14px; color: var(--ink);
+  width: 100%; font-family: inherit;
+}
+.input::placeholder { color: var(--muted); opacity: 0.75; }
+.input:disabled { opacity: 0.55; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.g-slug { display: grid; grid-template-columns: 1fr 110px; gap: var(--s-2); }
+.btn-row-end { margin-left: auto; }
+.mt-2 { margin-top: var(--s-2); }
+.mt-3 { margin-top: var(--s-3); }
+.mt-4 { margin-top: var(--s-4); }
+.card-note { font-size: var(--t-small); line-height: 1.55; color: var(--muted); margin-top: var(--s-3); }
+.wallet-key { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.auto-log { display: grid; gap: var(--s-1); margin-top: var(--s-3); font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.select-mini {
+  width: auto; padding: 5px 8px; font-size: 12px; color: var(--muted);
+  font-family: var(--font-mono); background: color-mix(in oklab, var(--ink) 5%, var(--bg));
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+}
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.card-title {
+  font-family: var(--font-text); font-size: var(--t-small); font-weight: 500;
+  color: var(--ink); margin: 0;
+}
+.card-title .muted { font-weight: 400; }
+.url-line {
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  margin-top: var(--s-2); word-break: break-all;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+@media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+.input-xs { width: 76px; text-align: center; }
+.input-mono { font-family: var(--font-mono); font-size: 12px; }
+
+/* spend meter */
+.meter-head {
+  display: flex; justify-content: space-between; gap: var(--s-3);
+  font-size: var(--t-label); color: var(--muted); margin-top: var(--s-4);
+}
+.meter-head b { color: var(--ink); font-weight: 500; }
+.meter { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); height: 8px; border-radius: 4px; margin-top: var(--s-2); overflow: hidden; }
+.meter__fill { height: 100%; background: var(--action); transition: width 300ms var(--ease); }
+.meter__fill.is-high { background: #dc2626; }
+
+/* action rows */
+.hint { font-size: var(--t-label); color: #f59e0b; margin-top: var(--s-2); }
+
+/* notices (state, not decoration) */
+.notice {
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4); font-size: var(--t-small); line-height: 1.55;
+}
+.notice--warn { background: color-mix(in oklab, #f59e0b 8%, var(--bg)); border-color: color-mix(in oklab, #f59e0b 40%, transparent); color: #fbbf24; }
+.notice--ok { background: color-mix(in oklab, #16a34a 8%, var(--bg)); border-color: color-mix(in oklab, #16a34a 40%, transparent); color: #4ade80; }
+.notice--err { background: color-mix(in oklab, #dc2626 8%, var(--bg)); border-color: color-mix(in oklab, #dc2626 45%, transparent); color: #f87171; }
+
+/* decoded invoice table */
+.invoice { width: 100%; border-collapse: collapse; font-size: var(--t-small); color: var(--ink); }
+.invoice td { padding: 5px 0; vertical-align: top; }
+.invoice td:first-child { color: var(--muted); }
+.invoice td:last-child { text-align: right; font-family: var(--font-mono); font-size: 12px; }
+.invoice td:last-child:has(strong) { font-family: var(--font-text); font-size: var(--t-small); }
+.invoice .ok { color: #4ade80; }
+.invoice .bad { color: #f87171; }
+
+/* results */
+.card--ok { border-color: color-mix(in oklab, #16a34a 50%, transparent); }
+.card--fail { border-color: color-mix(in oklab, #dc2626 50%, transparent); }
+.result-title { font-size: var(--t-small); font-weight: 500; color: #4ade80; }
+.card--fail .result-title, .result-title--fail { color: #f87171; }
+.tx-link { color: var(--accent); font-family: var(--font-mono); font-size: 12px; word-break: break-all; text-decoration: underline; text-underline-offset: 3px; }
+.meta-line { font-size: var(--t-label); color: var(--muted); margin-top: var(--s-1); }
+.card--invoice { border-color: color-mix(in oklab, var(--p-accent) 55%, transparent); }
+
+/* code blocks */
+pre {
+  font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--muted);
+  background: color-mix(in oklab, var(--ink) 5%, var(--bg)); border: 1px solid var(--line);
+  border-radius: var(--r-sm); padding: var(--s-3); margin: var(--s-2) 0 0;
+  overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+}
+
+/* Creator Studio details */
+details.studio { padding: 0; }
+details.studio > summary {
+  cursor: pointer; font-family: var(--font-text); font-size: var(--t-small);
+  font-weight: 500; color: var(--ink); list-style: none;
+  display: flex; align-items: center; gap: var(--s-2); min-height: 24px;
+}
+details.studio > summary::-webkit-details-marker { display: none; }
+details.studio > summary::before {
+  content: "+"; font-family: var(--font-mono); color: var(--muted);
+  transition: transform var(--dur) var(--ease); display: inline-block;
+}
+details.studio[open] > summary::before { transform: rotate(45deg); }
+details.studio > summary:hover { color: var(--accent); }
+.studio-body { display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+.studio-snippets { border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.snippet-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; text-transform: none; letter-spacing: 0.04em; color: var(--muted);
+}
+.copy-btn {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font: 500 12px/1 var(--font-text); color: var(--accent);
+}
+.copy-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.copy-btn.is-done { color: #4ade80; }
+
+/* ---------------------------------------------------------------- statement (the dealt moment) */
+.statement__cta { margin-top: var(--s-6); }
+/* the moment's own type, held to a readable measure (copy-length) */
+.statement .mo-la__type { font-size: clamp(44px, 8.5vw, 128px); max-width: 15ch; }
+
+/* ---------------------------------------------------------------- footer */
+.app-footer { border-top: 1px solid var(--line); }
+.app-footer__row {
+  display: flex; gap: var(--s-5); flex-wrap: wrap; align-items: baseline;
+  padding-block: var(--s-5); font-size: var(--t-small); color: var(--muted);
+}
+.app-footer b { font-family: var(--font-display); font-weight: var(--display-weight); color: var(--ink); letter-spacing: var(--display-tracking); }
+.app-footer span { display: inline-flex; gap: var(--s-2); }
+
+/* ---------------------------------------------------------------- focus + buttons (dark deck)
+   The kit's focus ring sits at ~2.7:1 on this ground; a lighter blue clears 3:1 with room.
+   The tonal secondary needs a lift and an edge on a dark card (button-contrast). */
+:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+html[data-buttons="tonal"] .btn--secondary,
+html[data-buttons="tonal"] :is(.btn--secondary, .btn):not(.btn--primary) {
+  background: color-mix(in oklab, var(--ink) 12%, var(--bg));
+  border-color: color-mix(in oklab, var(--ink) 28%, transparent);
+}
+html[data-buttons="tonal"] .btn--secondary:hover {
+  background: color-mix(in oklab, var(--ink) 18%, var(--bg));
+  border-color: color-mix(in oklab, var(--ink) 40%, transparent);
+}
+
+/* ---------------------------------------------------------------- phone touch targets */
+@media (max-width: 639px) {
+  .input, .field :is(input, select, textarea), .select-mini { min-height: 44px; }
+  .wallet-addr, .copy-btn, .app-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* ---------------------------------------------------------------- X-Ray stage life sign
+   one ring pulse on the stage that is actually working (state, ends with the work) */
+.stage-dot { position: relative; }
+.stage-dot.is-running::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%;
+  border: 2px solid currentColor; opacity: 0.55;
+  animation: stage-ring 2.4s var(--ease) infinite;
+}
+@keyframes stage-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(1.55); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-dot.is-running::after { animation: none; opacity: 0.35; transform: scale(1.3); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Round 2 — consistency fixes (measured, then styled):
+   focus fields, body-copy contrast, hero fill + picture, section title,
+   closing footer, phone targets.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Fields: motion.css dims the field ring to --action (2.7:1 on the card
+   ground) — the page's ring at 10.7:1, same halo, same instant. */
+html:not([data-motion="off"]) .field :is(input, select, textarea):focus,
+html:not([data-motion="off"]) .field :is(input, select, textarea):focus-visible,
+html:not([data-motion="off"]) .m-input:focus {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 1px #93c5fd, 0 0 0 4px rgb(147 197 253 / 0.22);
+  transition-duration: 0s;
+}
+
+/* Body-size muted copy needs 7:1 on the page ground; captions keep the
+   kit muted at 4.5:1. */
+.app-hero__lead,
+.statement .mo-la__sub {
+  color: #9aa2b4;
+}
+
+/* The hero's .wrap is a column: the words take the screen, the strip
+   docks at its bottom (no hole under the last content). */
+.app-hero > .wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+.app-hero .hero-text {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* The hero's picture: the workbench panel itself, framed — over half the
+   container wide, so it runs the container's lines (80 to 1360). */
+.hero-mock {
+  display: block;
+  width: 100%;
+  margin-top: var(--s-6);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-lg);
+}
+
+/* The workbench's screens: one on a desktop; on a phone its stacked
+   content grows past one screen, so it owns two (the second frame must
+   not catch the next section). */
+.workbench-s {
+  --h: 1;
+  --padt: 96px;
+}
+
+/* The expanded Creator Studio is ~450px taller than the one screen leaves the
+   controls column, and desktop sections are fixed-height: without this the open
+   studio lays its fields over the next section (the kit's own "grow past them
+   rather than overlap the next" — system.css does it for 640–1279 and phones).
+   While the disclosure is open the workbench takes the kit's second screen and
+   drops back to one when it closes; at rest every checker sees one screen. */
+@media (min-width: 1280px) {
+  #workbench:has(details.studio[open]) {
+    --h: 2;
+  }
+}
+
+/* The section's h2, first inside the .wrap, on the container's left. */
+.section-title {
+  font: var(--display-weight) clamp(24px, 2vw, 30px) / 1.1 var(--font-display);
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+  margin: 0 0 var(--s-5);
+}
+
+/* The X-Ray head's label — a label, not a heading (the h2 rule: every
+   heading starts on the container's left). */
+.xray__title {
+  font: 500 20px/1.2 var(--font-display);
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+}
+
+/* The closing footer fills its screen: the name large, the columns, the
+   legal row at the bottom (kit footer-dark). */
+.app-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+.app-footer__call {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  flex: 1 1 auto;
+}
+.app-footer__brand {
+  font: var(--display-weight) clamp(64px, 11vw, 170px) / 0.95 var(--font-display);
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+  margin: 0;
+}
+.app-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6);
+}
+.app-footer__label {
+  font: 500 var(--t-small) / 1.4 var(--font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+  margin: 0 0 var(--s-3);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--s-2);
+}
+.app-footer__cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.app-footer__cols li {
+  font-size: 15px;
+  color: var(--p-muted);
+  border-bottom: 1px solid var(--line);
+  padding: var(--s-2) 0;
+}
+.app-footer__cols li:last-child {
+  border-bottom: 0;
+}
+.app-footer__cols a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.app-footer__cols a:hover,
+.app-footer__cols a:focus-visible {
+  color: #93c5fd;
+}
+.app-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-6);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+  color: var(--p-muted);
+  font-size: 13px;
+}
+
+/* The menu button's hairline: the kit's --line-strong (20% ink) sits under the
+   25% a reader counts as a drawn box, so an icon-only button's edge never
+   registers as its box — the 44px target reads as the 18px glyph alone,
+   floating inside its own padding. A touch more ink makes the edge the box
+   it already is. */
+.nav__toggle {
+  border-color: color-mix(in oklab, var(--ink) 26%, transparent);
+}
+
+/* Phone: the facts strip stays (the kit hides it — the hero needs its
+   rows), the nav words and the disclosure meet 44px. */
+@media (max-width: 639px) {
+  .workbench-s {
+    --h: 2;
+  }
+  .app-hero > .wrap > .hero-strip {
+    display: block;
+  }
+  .hero-strip .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-2);
+  }
+  .nav__link {
+    height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  /* the studio disclosure carries its own min-height (24px) above — the bare
+     summary rule loses the specificity fight, so repeat the floor here */
+  details.studio > summary {
+    min-height: 44px;
+  }
+  .app-footer__cols a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .app-footer__cols {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Round 3 — short-window integrity, sticky X-Ray, footer rhythm.
+   Reproduced at 1366×768 and 1280×720: desktop sections are fixed-height
+   (system.css), so workbench content taller than one screen laid the
+   statement over it and squeezed the hero under the fixed header (h1
+   −16px, facts −30px, wallet card −9px under the nav button). The kit's
+   own rule — "grow past them rather than overlap the next" — already
+   runs 640–1279 and on phones; these rules extend it to every width.
+   ═══════════════════════════════════════════════════════════════════ */
+
+main > :is(section, .section), footer.closing {
+  height: auto;
+  min-height: calc(var(--h, 1) * 100svh);
+}
+
+/* The hero keeps its one-screen composition: the wrap stretches to fill
+   the min-height (the facts strip still docks at the fold) and the
+   section grows when a short window can't hold it — nothing slides
+   under the fixed header or over the picture. */
+main > :is(.hero, .section--hero) {
+  height: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+main > :is(.hero, .section--hero) > .wrap {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+/* The Protocol X-Ray stays beside you: sticky under the header while the
+   controls column scrolls past, released at the section's end — it only
+   scrolls up once all of the workbench's content has come into view.
+   It parks below the sticky label row (--wb-head-h, published by Workbench). */
+@media (min-width: 1024px) {
+  .xray {
+    position: sticky;
+    top: calc(var(--nav) + var(--s-3) + var(--wb-head-h, 48px) + var(--s-2));
+    z-index: 3;
+  }
+}
+
+/* The closing footer fills its screen as three even groups (name+lede,
+   columns, legal) — space-between over the full height, no mid-footer
+   void — and grows with its content on short windows. */
+footer.closing {
+  display: flex;
+  flex-direction: column;
+}
+footer.closing > .wrap {
+  flex: 1 1 auto;
+  height: auto;
+}
+.app-footer__call {
+  flex: 1 1 auto;
+  gap: var(--s-4);
+}
+.app-footer__cols {
+  margin-top: auto;
+}
+.app-footer__cols ul {
+  gap: 0;
+}
+.app-footer__cols li {
+  padding: 7px 0;
+}
+.app-footer__row {
+  padding-top: var(--s-4);
+}
+
+
+/* Hero fold fit (≥1024): the kit's layout rule wants the hero to end AT the
+   fold — the old fixed height met it by crushing content 47px at 1440×900
+   and spilling it at 1024×768. These trims let the honest, grown hero fit
+   one screen at both canonical sizes (measured: 826@1440×900, 755@1024×768
+   against limits of 901.5 / 769.5). Phone and tablet keep kit values. */
+@media (min-width: 1024px) {
+  main > :is(.hero, .section--hero) {
+    --hgap: 32px;
+    --hpadb: 24px;
+  }
+  .app-hero .hero-text {
+    gap: var(--s-4);
+    padding-block: 0;
+  }
+  .app-hero > .wrap {
+    gap: var(--s-4);
+  }
+  .hero-mock {
+    margin-top: var(--s-4);
+    max-height: 46svh;
+    object-fit: cover;
+  }
+}
+
+/* The footer's living band: the kit's gradient-mesh ground in a frame
+   (the same effect the X-Ray rides) — animation at rest, which the kit's
+   motion rules allow, where scroll-triggered reveals are not. */
+.footer-fx {
+  height: clamp(72px, 11vh, 112px);
+  margin-top: var(--s-5);
+}
+.footer-fx [data-fx] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ── The wallet pill in the top bar ────────────────────────────────
+   Workbench portals .wallet-pill into #nav-wallet: the bar carries the
+   one action that creates a wallet, the hero carries the CTA. The kit
+   hides non-primary actions in the closed bar below 1024 — the pill is
+   the action, so it stays (equal specificity, app.css loads last). */
+.nav:not(.is-open) .nav__actions > .nav-wallet {
+  display: flex;
+}
+.nav-wallet {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+/* in the bar the pill is a plain action row, not a capsule: right-anchored
+   by the bar's auto margin, its last box lands on the container's line
+   (SR-6) exactly like the kit's own nav actions. The session-key note
+   lives in the pill's title. */
+.nav-wallet .wallet-pill {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  flex-wrap: nowrap;
+}
+.nav-wallet .wallet-note {
+  display: none;
+}
+/* fund feedback leaves the pill for a fixed line under the bar — the bar
+   must never grow to two lines */
+.nav-wallet .wallet-msg {
+  position: fixed;
+  top: calc(var(--nav) + 8px);
+  right: var(--gut, 16px);
+  z-index: 60;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  padding: 6px 10px;
+  max-width: min(320px, calc(100vw - 32px));
+}
+@media (max-width: 1023px) {
+  .nav-wallet .wallet-pill {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .nav-wallet .wallet-balance {
+    display: none;
+  }
+}
+
+/* ── One line for the two column labels ────────────────────────────
+   "Workbench" and "Protocol X-Ray" sit on their columns (the same 12-col
+   grid as the workbench below). ≥1024 the row is sticky under the header:
+   it holds while either column's content scrolls, and both labels and
+   panels leave together at the section's end. The background masks the
+   content passing behind the stuck labels. */
+.workbench-head {
+  margin-bottom: var(--s-5);
+}
+.workbench-head .section-title {
+  margin: 0;
+}
+/* the X-Ray label rides the sticky row on desktop; below 1024 the panel
+   keeps its own title beside the stacked frame */
+.wb-xray {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .wb-xray {
+    display: block;
+  }
+  .workbench-head {
+    position: sticky;
+    top: calc(var(--nav) + var(--s-3));
+    z-index: 4;
+    margin-bottom: 0;
+    padding-bottom: var(--s-5);
+    background: var(--bg);
+  }
+  /* the label lives in the sticky row; the panel keeps only its status */
+  .xray__title {
+    display: none;
+  }
+  .xray__head {
+    justify-content: flex-end;
+  }
+}
+
+/* the phone bar runs logo + action + menu button inside the content lines
+   (390 → right line 366): the pill drops its status words and tightens its
+   button. In the open sheet the kit's 48px full-width buttons still win. */
+@media (max-width: 639px) {
+  .nav-wallet .wallet-pill > .muted {
+    display: none;
+  }
+  .nav:not(.is-open) .nav__actions > .nav-wallet .wallet-pill .btn {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+}
+/* the smallest phones run logo + action + menu button inside 320: the dot
+   goes too, the button says everything */
+@media (max-width: 360px) {
+  .nav-wallet .wallet-pill > .wallet-dot {
+    display: none;
+  }
+  .nav:not(.is-open) .nav__actions > .nav-wallet .wallet-pill .btn {
+    padding-inline: 6px;
+  }
+  .nav:not(.is-open) .nav__bar {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* funded: keep the dot, the address and Fund — the clear key would push
+     the menu button past the right line (the key is session-only anyway) */
+  .nav-wallet .wallet-clear {
+    display: none;
+  }
+}
